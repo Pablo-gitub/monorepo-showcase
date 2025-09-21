@@ -1,0 +1,10 @@
+name: monorepo-showcase
+packages:
+  - flutter/apps/*
+  - flutter/packages/*
+  - flutter/state_management_examples/*/*
+  - flutter/dart_design_patterns/*
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
