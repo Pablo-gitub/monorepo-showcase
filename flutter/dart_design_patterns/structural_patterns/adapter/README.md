@@ -5,7 +5,7 @@ Adapter lets classes work together that couldn't otherwise because of incompatib
 
 ---
 
-## Applicability (GoF)
+## Applicability
 Use **Adapter** when:
 - you need to integrate a **legacy/third-party API** with your **domain model**;
 - interfaces are **incompatible** (naming, nesting, formats, types);
