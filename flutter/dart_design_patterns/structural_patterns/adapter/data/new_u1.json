@@ -1,0 +1,10 @@
+{
+  "id": "u1",
+  "account": {
+    "name": "paolo",
+    "email": "paolo@example.com",
+    "roles": ["user", "admin"]
+  },
+  "location": { "city": "Rome", "country": "IT" },
+  "lastLoginAt": "2024-05-23T00:00:00Z"
+}

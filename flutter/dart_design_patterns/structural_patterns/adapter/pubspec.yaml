@@ -1,0 +1,9 @@
+name: adapter_pattern
+description: Adapter pattern demo (Dart console)
+publish_to: "none"
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  intl: ^0.18.0
+dev_dependencies:
+  test: ^1.26.3

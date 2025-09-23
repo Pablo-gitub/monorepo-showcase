@@ -1,0 +1,9 @@
+{
+  "id": "u1",
+  "username": "paolo",
+  "email": "paolo@example.com",
+  "roles": "user,admin",
+  "city": "Rome",
+  "country": "IT",
+  "last_login": 1716422400
+}
