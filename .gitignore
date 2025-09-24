@@ -1,0 +1,87 @@
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.orig
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# ---- Melos / Dart / Flutter (monorepo) ----
+**/.dart_tool/
+**/.packages
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.metadata
+**/build/
+**/coverage/
+# melos generates per-package overrides
+**/pubspec_overrides.yaml
+
+# Keep Dart/Flutter lockfiles for apps & packages (recommended)
+# (se vuoi ignorarli SOLO per i package locali, crea .gitignore locali)
+
+# ---- Android (Flutter / RN) ----
+**/android/.gradle/
+**/android/local.properties
+**/android/**/build/
+**/android/**/captures/
+**/android/*.keystore
+**/android/*.jks
+
+# ---- iOS/macOS (Flutter / RN) ----
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework/
+**/ios/Flutter/App.framework
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/macos/Pods/
+**/macos/Flutter/ephemeral/
+**/DerivedData/
+
+# ---- React / React Native / Web ----
+**/node_modules/
+**/.next/
+**/dist/
+**/.turbo/
+**/.cache/
+**/.parcel-cache/
+**/build/
+
+# Expo
+**/.expo/
+**/.expo-shared/
+
+# Keep JS lockfiles (pnpm-lock.yaml, package-lock.json, yarn.lock) committed
+
+# ---- .NET ----
+**/bin/
+**/obj/
+**/.vs/
+# Environment-specific config
+**/appsettings.*.local.json
+# User files
+**/*.user
+**/*.suo
+
+# ---- Env / Secrets / Logs ----
+*.env
+*.env.*
+!.env.example
+**/secrets.*
+**/*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Misc ----
+# Generated images/assets/temp
+**/tmp/
+**/temp/
