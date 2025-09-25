@@ -3,7 +3,7 @@
 
 A compact, interview-oriented **monorepo** that demonstrates how I structure and approach multi-stack development with a focus on **clean architecture**, **testability**, and **reusability**.
 
-This repository starts with a **Flutter workspace managed by Melos** and is designed to expand with small examples and reusable packages. Additional folders for React/React Native and .NET are planned to illustrate cross-stack organization within a single repository.
+This repository starts with a **Flutter workspace managed by Melos** [MELOS.md](./MELOS.md) and is designed to expand with small examples and reusable packages. Additional folders for React/React Native and .NET are planned to illustrate cross-stack organization within a single repository.
 
 ---
 

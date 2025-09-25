@@ -1,10 +1,88 @@
 name: monorepo-showcase
+
 packages:
   - flutter/apps/*
   - flutter/packages/*
   - flutter/state_management_examples/*/*
   - flutter/dart_design_patterns/*
 
+# Impostazioni comandi melos
 command:
   bootstrap:
     usePubspecOverrides: true
+
+# Script di comodo per lavorare su tutto il workspace
+scripts:
+  # Setup
+  bootstrap:
+    run: melos bootstrap
+    description: Install all dependencies across the workspace.
+
+  clean:
+    run: |
+      melos exec -c 5 -- "\
+        rm -rf .dart_tool build coverage && \
+        ( command -v flutter >/dev/null && flutter clean || true )"
+    description: Clean Dart/Flutter artifacts in all packages.
+
+  pub:get:
+    run: melos exec -c 10 -- "\
+      ( command -v flutter >/dev/null && flutter pub get ) || dart pub get"
+    description: Get dependencies for all packages.
+
+  # Analyze
+  analyze:
+    run: |
+      melos run analyze:dart
+      melos run analyze:flutter
+    description: Run static analysis for both Dart-only and Flutter packages.
+
+  analyze:dart:
+    run: melos exec --no-flutter -- dart analyze .
+    description: dart analyze for non-Flutter packages.
+
+  analyze:flutter:
+    run: melos exec --flutter -- flutter analyze
+    description: flutter analyze for Flutter packages.
+
+  # Format
+  format:
+    run: melos exec -c 1 -- dart format -l 100 .
+    description: Format all Dart code to line length 100.
+
+  # Test
+  test:
+    run: |
+      melos run test:dart
+      melos run test:flutter
+    description: Run all tests (Dart + Flutter).
+
+  test:dart:
+    run: melos exec --no-flutter --dir-exists="test" -- dart test -r expanded
+    description: Run dart test on non-Flutter packages that have a test/ folder.
+
+  test:flutter:
+    run: melos exec --flutter --dir-exists="test" -- flutter test -r expanded
+    description: Run flutter test on Flutter packages that have a test/ folder.
+
+  # Coverage (solo Dart; per Flutter puoi aggiungere un task dedicato)
+  coverage:dart:
+    run: melos exec --no-flutter --dir-exists="test" -- dart test --coverage=coverage
+    description: Generate coverage for Dart-only packages.
+
+  # Esempio specifico per il package animated_login
+  example:animated_login:web:
+    run: |
+      (cd flutter/packages/animated_login/example && \
+        flutter run -d chrome --dart-define=API_URL=http://localhost:5271)
+    description: Run animated_login example on Chrome pointing to local .NET API.
+
+  # Lint consigliato (se hai un linter comune impostato)
+  lint:
+    run: melos exec -- dart run dart_code_metrics:metrics analyze lib
+    description: Run metrics/lints if configured.
+
+  # Release (placeholder: attivalo quando adotti un processo di versioning)
+  release:dry:
+    run: echo "Configure melos versioning & changelog before releasing."
+    description: Dry-run for releases (to be configured later).
