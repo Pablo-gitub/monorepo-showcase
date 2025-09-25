@@ -100,6 +100,7 @@ class _LoginBoxViewState extends State<LoginBoxView> {
                         if (state.errorMessage != null) ...[
                           Text(
                             state.errorMessage!,
+                            key: const Key('loginErrorText'),
                             style: TextStyle(color: Theme.of(context).colorScheme.error),
                           ),
                           const SizedBox(height: 8),
