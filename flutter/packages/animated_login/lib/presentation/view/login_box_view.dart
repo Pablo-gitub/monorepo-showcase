@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import '../viewmodel/login_box_view_model.dart';
 
-/// A responsive login box with two fields and a Sign in button.
-/// The View is blind: it binds to [LoginBoxViewModel] and shows its state.
+/// A responsive login box composed of two text fields (email/password)
+/// and a primary action button. The view is *blind*: it binds to the
+/// [LoginBoxViewModel] state and forwards user intents to it.
 class LoginBoxView extends StatefulWidget {
+  /// The ViewModel that owns state and operations for this view.
   final LoginBoxViewModel viewModel;
 
   const LoginBoxView({super.key, required this.viewModel});
@@ -12,10 +14,13 @@ class LoginBoxView extends StatefulWidget {
   State<LoginBoxView> createState() => _LoginBoxViewState();
 }
 
+/// Internal state for [LoginBoxView].
+/// Holds input controllers and wires UI widgets to the ViewModel.
 class _LoginBoxViewState extends State<LoginBoxView> {
   late final TextEditingController _emailCtrl;
   late final TextEditingController _passCtrl;
 
+  /// Initializes controllers from the initial ViewModel state.
   @override
   void initState() {
     super.initState();
@@ -24,6 +29,7 @@ class _LoginBoxViewState extends State<LoginBoxView> {
     _passCtrl = TextEditingController(text: s.password);
   }
 
+  /// Disposes text controllers to avoid memory leaks.
   @override
   void dispose() {
     _emailCtrl.dispose();
@@ -31,11 +37,13 @@ class _LoginBoxViewState extends State<LoginBoxView> {
     super.dispose();
   }
 
+  /// Builds a responsive card that renders the current login state via
+  /// [ValueListenableBuilder]. The UI disables inputs while submitting and
+  /// displays an inline error message when present.
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        // Simple responsive sizing
         final maxCardWidth = c.maxWidth >= 900
             ? 420.0
             : c.maxWidth >= 600
@@ -65,7 +73,6 @@ class _LoginBoxViewState extends State<LoginBoxView> {
                         ),
                         const SizedBox(height: 12),
 
-                        // Email
                         TextField(
                           controller: _emailCtrl,
                           enabled: !isSubmitting,
@@ -78,7 +85,6 @@ class _LoginBoxViewState extends State<LoginBoxView> {
                         ),
                         const SizedBox(height: 12),
 
-                        // Password
                         TextField(
                           controller: _passCtrl,
                           enabled: !isSubmitting,
@@ -96,7 +102,6 @@ class _LoginBoxViewState extends State<LoginBoxView> {
                         ),
                         const SizedBox(height: 16),
 
-                        // Error (from VM)
                         if (state.errorMessage != null) ...[
                           Text(
                             state.errorMessage!,
@@ -106,7 +111,6 @@ class _LoginBoxViewState extends State<LoginBoxView> {
                           const SizedBox(height: 8),
                         ],
 
-                        // Button
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(

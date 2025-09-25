@@ -1,39 +1,52 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# animated_login
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
-
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+A minimal Flutter package that provides a **reusable login box widget** following the MVVM pattern.  
+The package is meant as a foundation for experimenting with clean architecture, testability, and future UI enhancements.
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+- **Login box widget** (`LoginBoxView`)  
+  - Two input fields: email and password  
+  - Password visibility toggle  
+  - Inline error messages driven by the ViewModel  
+  - "Sign in" button with built-in loading state  
 
-## Getting started
+- **Clean separation**  
+  - `LoginBoxView` (presentation layer, blind view)  
+  - `LoginBoxViewModel` (application layer, manages state & delegates to use cases)  
+  - Use cases (`SignIn`, `SignOut`) and fake gateway for demo/testing  
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+## Getting Started
 
-## Usage
+Add the dependency in your `pubspec.yaml`:
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+```yaml
+dependencies:
+  animated_login:
+    path: ../animated_login
+````
+
+Then, use the widget:
 
 ```dart
-const like = 'sample';
+final gw = FakeAuthGateway();
+final vm = LoginBoxViewModel(
+  signIn: SignInUseCase(gw),
+  signOut: SignOutUseCase(gw),
+);
+
+LoginBoxView(viewModel: vm);
 ```
 
-## Additional information
+## Example
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+See the [example app](./example) for a complete runnable demo.
+
+## Roadmap
+
+Planned enhancements:
+
+* **Registration box** (`RegisterBoxView`) for user sign-up
+* **Animations** for smoother UX (animated transitions for fields and container)
+* **Custom theming** to better integrate into different apps
+

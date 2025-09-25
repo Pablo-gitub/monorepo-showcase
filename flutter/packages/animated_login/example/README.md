@@ -1,16 +1,37 @@
-# example
+# animated_login Example
 
-A new Flutter project.
+This is a **demo Flutter app** showcasing how to use the `animated_login` package.  
+It renders a simple login screen backed by a **fake in-memory authentication gateway**.
 
-## Getting Started
+## How it Works
 
-This project is a starting point for a Flutter application.
+- The app wires the `LoginBoxViewModel` with the `FakeAuthGateway` (no real backend).  
+- Users can type an email and password, and press **Sign in**.  
+- The ViewModel updates state:
+  - Shows a loader while submitting  
+  - Displays inline error messages if validation/authentication fails  
+  - Shows success state when login succeeds  
 
-A few resources to get you started if this is your first Flutter project:
+## Run the Example
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+From the `example/` directory, run:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter run
+````
+
+You can hot-reload to experiment with different inputs.
+
+## Future Improvements
+
+The package and example will be extended to include:
+
+* A **registration box** for user sign-up flows
+* **Animations** for the login box and form fields
+* A more realistic **backend integration** (instead of the fake gateway)
+
+---
+
+This example is minimal by design: it is intended to show how the package can be embedded in a Flutter app with almost no boilerplate.
+
+

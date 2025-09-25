@@ -4,7 +4,8 @@ import 'package:animated_login/application/usecases/sign_out.dart';
 import 'package:animated_login/domain/common/result.dart';
 import 'package:animated_login/domain/failures.dart';
 
-/// UI state for the login box (fully consumed by the View).
+/// Immutable UI state for the login box.
+/// The view renders solely based on this state (MVVM: view is blind).
 class LoginBoxState {
   final String email;
   final String password;
@@ -13,6 +14,7 @@ class LoginBoxState {
   final String? errorMessage;
   final String? successUsername;
 
+  /// Creates a new state. Defaults represent an empty, idle form.
   const LoginBoxState({
     this.email = '',
     this.password = '',
@@ -22,13 +24,15 @@ class LoginBoxState {
     this.successUsername,
   });
 
+  /// Returns a new state copying existing fields and overriding selected ones.
+  /// Pass `null` to [errorMessage] or [successUsername] to clear them.
   LoginBoxState copyWith({
     String? email,
     String? password,
     bool? obscured,
     bool? isSubmitting,
-    String? errorMessage,        // pass null to clear
-    String? successUsername,     // pass null to clear
+    String? errorMessage,
+    String? successUsername,
   }) {
     return LoginBoxState(
       email: email ?? this.email,
@@ -41,12 +45,15 @@ class LoginBoxState {
   }
 }
 
-/// ViewModel: owns the state and talks to use cases.
-/// The View is blind: it only reads [listenable] and calls these methods.
+/// ViewModel for the login box (MVVM).
+/// Owns the reactive [LoginBoxState], coordinates use cases,
+/// and exposes intent methods consumed by the view.
 class LoginBoxViewModel {
   final SignIn _signIn;
   final SignOut _signOut;
 
+  /// Creates the ViewModel with required use cases.
+  /// [initialEmail] allows pre-filling the email input.
   LoginBoxViewModel({
     required SignIn signIn,
     required SignOut signOut,
@@ -57,22 +64,32 @@ class LoginBoxViewModel {
           LoginBoxState(email: initialEmail),
         );
 
-  final ValueNotifier<LoginBoxState> _state;
+  /// Read-only listenable for the view to subscribe to state changes.
   ValueListenable<LoginBoxState> get listenable => _state;
+
+  /// Snapshot of the current state.
   LoginBoxState get state => _state.value;
 
+  final ValueNotifier<LoginBoxState> _state;
+
+  /// Updates the email input and clears prior outcome messages.
   void setEmail(String value) {
     _state.value = _state.value.copyWith(email: value, errorMessage: null, successUsername: null);
   }
 
+  /// Updates the password input and clears prior outcome messages.
   void setPassword(String value) {
     _state.value = _state.value.copyWith(password: value, errorMessage: null, successUsername: null);
   }
 
+  /// Toggles password obscuring.
   void toggleObscured() {
     _state.value = _state.value.copyWith(obscured: !_state.value.obscured);
   }
 
+  /// Submits the current credentials through [SignIn].
+  /// Re-entrant calls while submitting are ignored.
+  /// On success: sets [successUsername]. On failure: sets [errorMessage].
   Future<void> submit() async {
     final s = _state.value;
     if (s.isSubmitting) return;
@@ -97,14 +114,16 @@ class LoginBoxViewModel {
     }
   }
 
+  /// Delegates sign-out to the [SignOut] use case.
   Future<void> signOut({required String token}) async {
     await _signOut(token: token);
   }
 
+  /// Disposes internal resources. Call from the hosting widget.
   void dispose() => _state.dispose();
 
+  /// Maps a domain [Failure] to a concise user-facing message.
   String _messageFor(Failure f) {
-    // Minimal mapping; can be localized later
     return f.message.isNotEmpty ? f.message : f.runtimeType.toString();
   }
 }

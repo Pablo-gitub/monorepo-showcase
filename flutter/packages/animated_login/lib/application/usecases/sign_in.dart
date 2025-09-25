@@ -4,30 +4,46 @@ import 'package:animated_login/domain/entities/password.dart';
 import 'package:animated_login/domain/failures.dart';
 import 'package:animated_login/domain/ports/auth_gateway.dart';
 
-/// Use case boundary for SignIn (application layer).
-/// Returns:
-///   - Ok(({user, token})) on success
-///   - Err(ValidationFailure) if inputs are invalid
-///   - Err(AuthFailure) if backend rejects credentials
+/// Boundary for the **Sign-In** use case (application layer).
+///
+/// Returns a functional [Result]:
+/// - `Ok(({user, token}))` on success;
+/// - `Err(ValidationFailure)` when raw inputs do not satisfy domain rules;
+/// - `Err(AuthFailure)` when the backend rejects valid inputs (e.g. bad credentials).
 abstract class SignIn {
+  /// Attempts to authenticate a user given raw [email] and [password] strings.
+  ///
+  /// The implementation is responsible for converting raw input into
+  /// domain Value Objects and delegating to the authentication gateway.
   Future<Result<SignInOk, Failure>> call({
     required String email,
     required String password,
   });
 }
 
-/// Default implementation: converts raw inputs to Value Objects (VO),
-/// validates them, then delegates to the AuthGateway.
+/// Default Sign-In implementation.
+///
+/// Responsibilities:
+/// 1) Build and validate domain Value Objects ([Email], [Password]) from raw input;
+/// 2) Delegate to the [AuthGateway];
+/// 3) Adapt the gateway error to a [Failure] while passing through success.
 class SignInUseCase implements SignIn {
+  /// Authentication gateway used to perform the sign-in.
   final AuthGateway gateway;
+
+  /// Creates a use case bound to the given [gateway].
   const SignInUseCase(this.gateway);
 
+  /// Executes the sign-in flow:
+  /// - Returns `Err(ValidationFailure)` if [email]/[password] are invalid;
+  /// - Otherwise calls the gateway and returns either:
+  ///   - `Ok(({user, token}))` on success,
+  ///   - `Err(AuthFailure)` on backend rejection.
   @override
   Future<Result<SignInOk, Failure>> call({
     required String email,
     required String password,
   }) async {
-    // 1) Validate & build VO (Domain rules)
     final e = Email.create(email);
     if (e.isErr) return Err<SignInOk, Failure>(e.unwrapErr());
 
@@ -37,10 +53,7 @@ class SignInUseCase implements SignIn {
     final emailVo = e.unwrap();
     final passwordVo = p.unwrap();
 
-    // 2) Delegate to gateway (may return Ok or Err(AuthFailure))
     final res = await gateway.signIn(email: emailVo, password: passwordVo);
-
-    // 3) Map AuthFailure (already a Failure) or pass Ok through
-    return res.mapErr<Failure>((e) => e);
+    return res.mapErr<Failure>((err) => err);
   }
 }
