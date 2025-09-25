@@ -7,12 +7,7 @@ const string CorsPolicy = "DevCors";
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(CorsPolicy, p =>
-        p.WithOrigins(
-            "http://localhost:3000",
-            "http://localhost:5173",
-            "http://localhost:8080",
-            "http://localhost:4200"
-        )
+        p.WithOrigins()
         .AllowAnyMethod()
         .AllowAnyHeader());
 });
@@ -32,7 +27,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.UseCors(CorsPolicy);
 
 // ----- Demo auth data (in-memory) -----
