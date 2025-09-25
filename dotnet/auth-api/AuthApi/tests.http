@@ -1,0 +1,39 @@
+### Health
+GET http://localhost:5271/healthz
+
+### Login OK
+POST http://localhost:5271/auth/login
+Content-Type: application/json
+
+{
+  "email": "paolo@example.com",
+  "password": "password123"
+}
+
+### Login KO (wrong password)
+POST http://localhost:5271/auth/login
+Content-Type: application/json
+
+{
+  "email": "paolo@example.com",
+  "password": "wrongpass"
+}
+
+### Login KO (invalid email)
+POST http://localhost:5271/auth/login
+Content-Type: application/json
+
+{
+  "email": "paolo",
+  "password": "password123"
+}
+
+### Login KO (password too short)
+POST http://localhost:5271/auth/login
+Content-Type: application/json
+
+{
+  "email": "paolo@example.com",
+  "password": "123"
+}
+
