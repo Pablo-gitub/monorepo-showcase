@@ -10,7 +10,7 @@ void main() {
   group('LoginBoxView (widget)', () {
     late LoginBoxViewModel vm;
 
-    Widget _makeApp(LoginBoxViewModel viewModel) {
+    Widget makeApp(LoginBoxViewModel viewModel) {
       return MaterialApp(
         home: Scaffold(
           body: Center(child: LoginBoxView(viewModel: viewModel)),
@@ -33,7 +33,7 @@ void main() {
     testWidgets('shows validation error when submitting empty fields', (
       tester,
     ) async {
-      await tester.pumpWidget(_makeApp(vm));
+      await tester.pumpWidget(makeApp(vm));
 
       await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pump();
@@ -47,7 +47,7 @@ void main() {
     testWidgets('successful login: shows loader then completes without error', (
       tester,
     ) async {
-      await tester.pumpWidget(_makeApp(vm));
+      await tester.pumpWidget(makeApp(vm));
 
       // Enter valid credentials
       await tester.enterText(
@@ -76,7 +76,7 @@ void main() {
     testWidgets('shows validation error when submitting empty fields', (
       tester,
     ) async {
-      await tester.pumpWidget(_makeApp(vm));
+      await tester.pumpWidget(makeApp(vm));
 
       await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pump();

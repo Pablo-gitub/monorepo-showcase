@@ -1,5 +1,6 @@
-/// Public API for the `animated_login` package`.
-
+/// Public API for the `animated_login` package.
+/// Exposes the login view and its viewmodel.
+library;
 // View
 export 'presentation/view/login_box_view.dart' show LoginBoxView;
 
